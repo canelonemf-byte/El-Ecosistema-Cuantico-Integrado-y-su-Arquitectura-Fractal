@@ -1,13 +1,19 @@
 cff-version: 1.2.0
-message: "Si utiliza este trabajo, cítalo según este archivo. Elaborado por Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de inteligencia artificial. Sin afiliaciones institucionales."
-title: "quantum-topology-2026"
-date-released: "2026-11-27"
+message: "Si utilizas este marco científico, modelos o scripts, por favor cítalo usando estos metadatos."
+title: "Proyecto Cuántico-Multiescala: Nanotecnología, Metamateriales, Química, Biología y Optimización Algorítmica"
+version: "0.3.0"
+date-released: "2026-12-15"
 type: software
-license: "MIT"
-repository-code: "https://github.com/canelonemf-byte/quantum-topology-2026"
 authors:
   - family-names: "López Paz"
     given-names: "Lázaro"
-    orcid: "https://orcid.org/0000-0001-8601-1963"
-abstract: >-
-  Trabajo de Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de inteligencia artificial. ORCID: https://orcid.org/0000-0001-8601-1963. Sin afiliaciones institucionales.
+  - alias: "Consorcio Científico Cuántico-Multiescala"
+license: "CC-BY-4.0"
+keywords:
+  - quantum-computing
+  - metamaterials
+  - nanotechnology
+  - computational-chemistry
+  - systems-biology
+  - multiscale-modeling
+  - zero-noise-extrapolation

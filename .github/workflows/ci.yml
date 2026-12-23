@@ -1,32 +1,30 @@
-name: ci
+name: CI - Auditoria Pre-Commit y Pruebas
+
 on:
   push:
-    branches: [main, master]
+    branches: [ main ]
   pull_request:
-  workflow_dispatch:
-permissions:
-  contents: read
+    branches: [ main ]
 
 jobs:
-  py_compile:
+  audit-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - name: Compilar módulos Python
+          python-version: "3.11"
+
+      - name: Instalar dependencias
         run: |
-          set -e
-          mapfile -t files < <(find . -name '*.py' -not -path './.git/*' -not -path './.venv/*' -not -path './venv/*' -not -path '*/__pycache__/*')
-          if [ ${#files[@]} -eq 0 ]; then echo "Sin archivos Python"; exit 0; fi
-          python -m py_compile "${files[@]}"
-          echo "py_compile OK (${#files[@]} archivos)"
-      - name: Tests (si existen)
-        run: |
-          if [ -d tests ] || [ -d test ]; then
-            pip install pytest -q || true
-            python -m pytest -q || true
-          else
-            echo "Sin directorio tests"
-          fi
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Ejecutar auditor pre-commit (BOT-GITHUB-05)
+        run: python src/bots/repo_auditor.py
+
+      - name: Ejecutar suite de pruebas
+        run: PYTHONPATH=. pytest -q
