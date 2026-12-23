@@ -28,3 +28,6 @@ jobs:
 
       - name: Ejecutar suite de pruebas
         run: PYTHONPATH=. pytest -q
+
+      - name: Ejecutar cierre maestro (--fast)
+        run: python -m src.bots.closing_audit --fast
