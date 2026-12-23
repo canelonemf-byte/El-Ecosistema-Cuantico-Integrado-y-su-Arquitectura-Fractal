@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "el-ecosistema-cuantico-fractal"
-version = "1.1.0"
-description = "Ecosistema Cuántico Integrado y su Arquitectura Fractal: módulos auditados FMO-HEOM/ENAQT, VQE 7/16Q con IC-ZNE, CymaQuantum Purcell, Bi:YIG en cavidad Fabry-Pérot y métrica de Gordon."
+version = "1.3.0"
+description = "Ecosistema Cuántico Integrado y su Arquitectura Fractal + AGs-Core v3/v3.6 y servicio FastAPI con observabilidad Prometheus."
 readme = "README.md"
 license = { text = "CC-BY-4.0" }
 requires-python = ">=3.10"
@@ -15,15 +15,25 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+api = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.9.0",
+]
 dev = [
     "pytest>=8.0",
     "ruff>=0.4",
+    "fastapi>=0.115.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.9.0",
 ]
 
 [project.scripts]
 check-datasheet = "src.bots.check_datasheet:main"
 calibrate-biyig = "src.bots.calibrate_biyig:main"
 run-all-benchmarks = "src.bots.run_all_benchmarks:main"
+closing-audit = "src.bots.closing_audit:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

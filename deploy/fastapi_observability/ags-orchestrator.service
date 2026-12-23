@@ -1,0 +1,15 @@
+[Unit]
+Description=AGsGPT + LECN-LLP & Quantum-Fractal FastAPI Orchestrator
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/ags-orchestrator
+EnvironmentFile=/opt/ags-orchestrator/.env
+ExecStart=/opt/ags-orchestrator/.venv/bin/uvicorn src.api.fastapi_orchestrator:app --host 0.0.0.0 --port 8000 --workers 2
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

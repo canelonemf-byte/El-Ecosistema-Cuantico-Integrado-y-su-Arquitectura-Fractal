@@ -1,0 +1,29 @@
+groups:
+  - name: ags_llm_alerts
+    rules:
+      - alert: LLMProviderCircuitOpen
+        expr: llm_circuit_breaker_state == 1
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Circuit breaker abierto en proveedor {{ $labels.provider }}"
+          description: "El proveedor {{ $labels.provider }} ha superado el umbral de fallos y está en estado OPEN."
+
+      - alert: AllLLMProvidersDown
+        expr: sum(llm_circuit_breaker_state == 1) >= 2
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Múltiples proveedores LLM caídos"
+          description: "Tanto OpenAI como Anthropic tienen el circuit breaker en estado OPEN."
+
+      - alert: HighFallbackRate
+        expr: rate(llm_fallback_triggered_total[5m]) > 0.2
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Tasa elevada de fallbacks"
+          description: "Se están activando más de 0.2 fallbacks por segundo en los últimos 5 minutos."
