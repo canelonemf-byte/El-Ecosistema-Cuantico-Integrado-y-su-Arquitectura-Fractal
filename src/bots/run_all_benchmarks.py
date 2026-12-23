@@ -27,6 +27,8 @@ from src.algorithms.hybrid_optimizer import compare_optimizer_mitigation_modes  
 from src.bots.calibrate_biyig import calibrate_biyig_sample  # noqa: E402
 from src.bots.check_datasheet import evaluate_datasheet  # noqa: E402
 from src.chem_bio_meta.bls_microwave_coupling import run_spin_current_bls_sweep  # noqa: E402
+from src.chem_bio_meta.aurea_vortex_harvester import evaluate_aurea_vortex_harvester  # noqa: E402
+from src.chem_bio_meta.binary_helix_memory import evaluate_binary_helix_memory  # noqa: E402
 from src.chem_bio_meta.cymaquantum_purcell_model import (  # noqa: E402
     CymaQuantumGeometry,
     NanophotonicCoreConfig,
@@ -110,6 +112,9 @@ def run_all_benchmarks(
         NanophotonicCoreConfig(lambda_nm=1550.0, q_factor=1.52e5, v_mode_in_lambda_n3=200.0, substrate="SOI"),
     )
 
+    aurea_vortex = evaluate_aurea_vortex_harvester()
+    binary_helix = evaluate_binary_helix_memory()
+
     return {
         "project": "El-Ecosistema-Cuantico-Integrado-y-su-Arquitectura-Fractal",
         "bls_magnon_bec": {
@@ -139,6 +144,8 @@ def run_all_benchmarks(
         },
         "vqe_16q_p3": vqe_16q,
         "cymaquantum_1550nm": cyma_1550,
+        "aurea_vortex_harvester": aurea_vortex,
+        "binary_helix_memory": binary_helix,
     }
 
 
@@ -200,6 +207,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     cyma = report["cymaquantum_1550nm"]
     print(f"[MODELO]       9. CymaQuantum (1550 nm SOI): F_P={cyma['purcell_on_resonance']:.1f} | "
           f"Bragg_ac={cyma['macro_acoustic_bragg_khz']:.1f} kHz | riesgo_SOI={cyma['silicon_interband_absorption_risk']}")
+    av = report["aurea_vortex_harvester"]
+    print(f"[MODELO]       10. Aurea Vortex (Fibonacci/PZT-5H): P_out={av['p_out_mw_cm3']:.2f} mW/cm^3 | "
+          f"V_oc={av['v_open_circuit_v']:.2f} V | TRL={av['trl_pct']:.0f}%")
+    bh = report["binary_helix_memory"]
+    print(f"[MODELO]       11. Binary Helix (Nitinol 00->11): Delta_K={bh['delta_k_pct']:.1f}% | "
+          f"target_400%={bh['meets_400pct_target']} | TRL={bh['trl_pct']:.0f}%")
     print(f"[NO_CONFIRMADO] Hardware QPU real: {q['real_hardware']['status']}")
     return 0
 

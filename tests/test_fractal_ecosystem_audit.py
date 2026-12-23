@@ -1,7 +1,18 @@
-"""Pruebas unitarias para los módulos auditados FMO-HEOM, VQE 7/16Q y CymaQuantum."""
+"""Pruebas unitarias para los módulos auditados FMO-HEOM, VQE 7/16Q, CymaQuantum, Aurea Vortex y Binary Helix."""
 
 import numpy as np
 
+from src.chem_bio_meta.aurea_vortex_harvester import (
+    PHI_GOLDEN,
+    evaluate_aurea_vortex_harvester,
+    fibonacci_spiral_radius,
+    piezoelectric_displacement,
+)
+from src.chem_bio_meta.binary_helix_memory import (
+    evaluate_binary_helix_memory,
+    martensitic_locking_fraction,
+    thermomechanical_stress_pa,
+)
 from src.chem_bio_meta.cymaquantum_purcell_model import (
     CymaQuantumGeometry,
     NanophotonicCoreConfig,
@@ -62,3 +73,35 @@ def test_cymaquantum_purcell_and_scale_separation() -> None:
     core_980 = NanophotonicCoreConfig(lambda_nm=980.0, substrate="SOI")
     audit_980 = audit_cymaquantum_multiscale_consistency(CymaQuantumGeometry(), core_980)
     assert audit_980["silicon_interband_absorption_risk"] is True
+
+
+def test_aurea_vortex_fibonacci_and_piezo_harvest() -> None:
+    r0 = float(fibonacci_spiral_radius(0.0, a_base_m=2.0e-3))
+    r_q = float(fibonacci_spiral_radius(np.pi / 2.0, a_base_m=2.0e-3))
+    assert np.isclose(r_q / r0, PHI_GOLDEN, rtol=1e-9)
+
+    d_val = float(piezoelectric_displacement(1.0e6, 0.0))
+    assert np.isclose(d_val, 600e-12 * 1e6, rtol=1e-9)
+
+    res = evaluate_aurea_vortex_harvester()
+    assert res["trl_pct"] == 75.0
+    assert 15.0 < res["p_out_mw_cm3"] < 22.0
+    assert res["v_open_circuit_v"] > 1.0
+    assert res["prototype_status"] == "[NO_CONFIRMADO: pzt_5h_harvest_mw]"
+
+
+def test_binary_helix_nitinol_stiffness_transition() -> None:
+    xi_low = float(martensitic_locking_fraction(300.0))
+    xi_high = float(martensitic_locking_fraction(375.0))
+    assert xi_low < 0.01
+    assert xi_high > 0.99
+
+    s_00 = float(thermomechanical_stress_pa(0.005, 300.0))
+    s_11 = float(thermomechanical_stress_pa(0.005, 375.0))
+    assert np.isfinite(s_00) and np.isfinite(s_11)
+
+    res = evaluate_binary_helix_memory()
+    assert res["trl_pct"] == 85.0
+    assert res["meets_400pct_target"] is True
+    assert res["delta_k_pct"] > 400.0
+    assert res["prototype_status"] == "[NO_CONFIRMADO: nitinol_cycle_fatigue]"
