@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "el-ecosistema-cuantico-fractal"
+version = "1.0.0"
+description = "Ecosistema Cuántico Integrado y su Arquitectura Fractal: módulos auditados FMO-HEOM/ENAQT, VQE 7/16Q con IC-ZNE, CymaQuantum Purcell, Bi:YIG en cavidad Fabry-Pérot y métrica de Gordon."
+readme = "README.md"
+license = { text = "CC-BY-4.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+check-datasheet = "src.bots.check_datasheet:main"
+calibrate-biyig = "src.bots.calibrate_biyig:main"
+run-all-benchmarks = "src.bots.run_all_benchmarks:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

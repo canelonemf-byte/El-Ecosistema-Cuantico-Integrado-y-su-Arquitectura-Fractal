@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Si utilizas este marco científico, modelos o scripts, por favor cítalo usando estos metadatos."
+title: "Proyecto Cuántico-Multiescala: Nanotecnología, Metamateriales, Química, Biología y Optimización Algorítmica"
+version: "0.3.0"
+date-released: "2026-12-15"
+type: software
+authors:
+  - family-names: "López Paz"
+    given-names: "Lázaro"
+  - alias: "Consorcio Científico Cuántico-Multiescala"
+license: "CC-BY-4.0"
+keywords:
+  - quantum-computing
+  - metamaterials
+  - nanotechnology
+  - computational-chemistry
+  - systems-biology
+  - multiscale-modeling
+  - zero-noise-extrapolation

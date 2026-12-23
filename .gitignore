@@ -1,0 +1,57 @@
+# Entornos virtuales y dependencias locales
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Caches de Python, pruebas y linters
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Secretos, credenciales y configuraciones locales
+.env
+.env.*
+!.env.example
+*secret*
+*token*
+*credentials*
+*.pem
+*.key
+
+# Archivos temporales, copias de respaldo y duplicados locales
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+*.log
+*.orig
+*.DS_Store
+Thumbs.db
+
+# Auxiliares de compilacion LaTeX / PDF
+*.aux
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Artefactos pesados o binarios no justificados en git
+*.h5
+*.hdf5
+*.nc
+*.mp4
+*.avi
+*.mov
+*.zip
+*.tar
+*.tar.gz
+*.7z

@@ -1,0 +1,38 @@
+variable,simbolo_latex,unidad_si,estado_evidencia,valor_o_rango_simbolico,notas
+alpha_gilbert,\alpha,1,[HECHO],1e-5,Amortiguamiento de Gilbert en Bi:YIG
+finura_cavidad,F,1,[HECHO],>1000,Finura de cavidad Fabry-Perot
+longitud_cavidad,L_{\text{cav}},m,[HECHO],1e-5 a 1e-4,Rango ajustable Fabry-Perot
+contraste_bls,C_{\text{BLS}},1,[HECHO],>1e10,Contraste interferometro tandem BLS
+longitud_onda,\lambda_0,m,[HECHO],5.32e-7,Longitud de onda laser de sonda BLS (532 nm; Borisenko 2020 y Divinskiy 2021)
+tiempo_relajacion_bec,\tau,s,[HECHO],1.3e-7,Tiempo de relajacion del condensado de magnones en YIG (130 ns; Borisenko et al. 2020)
+densidad_condensado_yig,n_0,m^-3,[HECHO],8e24,Densidad de magnones en condensado YIG no perturbado (~8e18 cm^-3; Borisenko et al. 2020)
+interaccion_repulsiva_yig,g_{\text{BEC}},J*m^3,[HECHO],7e-52,Coeficiente de interaccion repulsiva magnon-magnon en YIG (7e-39 erg*cm^3; Borisenko et al. 2020)
+espesor_biyig,d_{\text{Bi:YIG}},m,[HECHO],2.0e-8,Espesor de pelicula Bi:YIG sobre sustrato sGGG (20 nm; Divinskiy et al. 2021)
+campo_anisotropia_biyig,\mu_0 H_a,T,[HECHO],0.167,Campo de anisotropia perpendicular efectiva en Bi:YIG (167 mT; Divinskiy et al. 2021)
+magnetizacion_saturacion_biyig,\mu_0 M_s,T,[HECHO],0.175,Magnetizacion de saturacion en Bi:YIG (175 mT; Divinskiy et al. 2021)
+corriente_critica_bec,I_C,A,[HECHO],1.3e-3,Corriente critica dc de transicion BEC por corriente de espin en Bi:YIG (1.3 mA; Divinskiy et al. 2021)
+vector_onda_min_biyig,k_{\min},m^-1,[HECHO],7.6e6,Vector de onda del estado magnonico de minima energia en Bi:YIG (7.6 um^-1; Divinskiy et al. 2021)
+sensibilidad_fase,\Delta\phi_{\min},rad,[MODELO],>=1e-4,Resolucion minima detectable Lock-in
+permeabilidad_base,\mu_0,H*m^-1,[NO_CONFIRMADO: \mu_0],simbolico,Permeabilidad magnetica base Bi:YIG
+modulacion_floquet,\Delta\mu,H*m^-1,[NO_CONFIRMADO: \Delta\mu],simbolico,Amplitud de modulacion Floquet
+frecuencia_floquet,\Omega,rad*s^-1,[NO_CONFIRMADO: \Omega],simbolico,Frecuencia angular de bombeo Floquet
+frecuencia_ref,\omega_{\text{ref}},rad*s^-1,[NO_CONFIRMADO: \omega_{\text{ref}}],simbolico,Normalizacion dimensional del optimizador
+permitividad_relativa,\varepsilon_r,1,[NO_CONFIRMADO: \varepsilon_r],simbolico,Permitividad relativa efectiva
+concentracion_especie,c_i,mol*m^-3,[MODELO],simbolico,Concentracion molar de especie quimica i
+difusividad,D_i,m^2*s^-1,[MODELO],simbolico,Coeficiente de difusion efectiva
+constante_cinetica,k_r,s^-1,[NO_CONFIRMADO: k_r],simbolico,Cinetica de primer orden; depende de T_loc
+temperatura_local,T_{\text{loc}},K,[NO_CONFIRMADO: T_{\text{loc}}],simbolico,Temperatura en la interfaz nanoestructurada
+campo_electrico_local,E_{\text{loc}},V*m^-1,[MODELO],simbolico,Campo confinado en metamaterial
+permitividad_compleja,\varepsilon(\omega),1,[MODELO],simbolico,Permitividad relativa compleja
+senal_logaritmica,S_{\text{log}},1,[MODELO],simbolico,Salida normalizada en escala log10
+concentracion_analito,c_a,mol*m^-3,[NO_CONFIRMADO: c_a],simbolico,Concentracion objetivo en biosensor
+concentracion_ref_biosensor,c_0,mol*m^-3,[NO_CONFIRMADO: c_0],simbolico,Concentracion de referencia en S_log
+piso_ruido_biosensor,\epsilon_{\text{ruido}},mol*m^-3,[NO_CONFIRMADO: \epsilon_{\text{ruido}}],simbolico,Piso de ruido equivalente en analito
+limite_deteccion,\text{LOD},mol*m^-3,[NO_CONFIRMADO: \text{LOD}],simbolico,Pendiente de calibracion experimental
+tiempo_decoherencia,T_2,s,[NO_CONFIRMADO: T_2],simbolico,Coherencia del transductor o registro cuantico
+tasa_disipacion,\gamma_k,s^-1,[NO_CONFIRMADO: \gamma_k],simbolico,Tasa de salto en ecuacion maestra de Lindblad
+peso_regularizacion,\lambda_{\text{log}},1,[MODELO],simbolico,Penalizacion logaritmica adimensional >= 0
+numero_cubits,n_q,1,[NO_CONFIRMADO: n_q],simbolico,Numero de cubits utiles (modo simulacion)
+profundidad_circuito,d_c,1,[NO_CONFIRMADO: d_c],simbolico,Profundidad de capas del ansatz HEA
+disparos_cuanticos,N_{\text{shots}},1,[NO_CONFIRMADO: N_{\text{shots}}],simbolico,Numero de disparos por circuito
+backend_cuantico,backend_{\text{QPU}},1,[NO_CONFIRMADO: backend_cuantico_objetivo],SIMULACION_HIBRIDA,Hardware real no confirmado
