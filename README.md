@@ -55,4 +55,11 @@ python3 -m src.bots.check_datasheet --material ULE/Zerodur --mirror-r 99.85 --dr
 
 ## Licencia y Citación
 
-Consulta `LICENSE` (`CC-BY-4.0`) para los términos de uso abierto y `CITATION.cff` para los metadatos de citación del proyecto.
+Este repositorio usa una **licencia dual**, detallada en [`LICENSE-DOCS.md`](LICENSE-DOCS.md):
+
+* **Código fuente** (`src/`, `tests/`, `scripts/`, `deploy/`, `pyproject.toml`): licencia **MIT** (texto canónico en [`LICENSE`](LICENSE), `Copyright (c) 2026 Lázaro López Paz`).
+* **Documentación y datos** (`docs/`, `data/`, `README.md`): licencia **CC BY 4.0** (ver [`LICENSE-DOCS.md`](LICENSE-DOCS.md), que conserva íntegro el aviso CC BY 4.0 anterior).
+
+Los metadatos de citación están en `CITATION.cff`.
+
+**Autoría:** Lázaro López Paz, innovador, El Prat de Llobregat, Barcelona, España, con asistencia de inteligencia artificial. ORCID: [0000-0001-8601-1963](https://orcid.org/0000-0001-8601-1963).
