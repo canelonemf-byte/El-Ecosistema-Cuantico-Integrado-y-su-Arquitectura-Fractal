@@ -8,7 +8,9 @@ authors:
   - family-names: "López Paz"
     given-names: "Lázaro"
   - alias: "Consorcio Científico Cuántico-Multiescala"
-license: "CC-BY-4.0"
+license:
+  - MIT
+  - CC-BY-4.0
 keywords:
   - quantum-computing
   - metamaterials
