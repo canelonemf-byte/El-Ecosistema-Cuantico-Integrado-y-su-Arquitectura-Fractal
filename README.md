@@ -55,7 +55,12 @@ python3 -m src.bots.check_datasheet --material ULE/Zerodur --mirror-r 99.85 --dr
 
 ## Licencia y Citación
 
-Consulta `LICENSE` (`CC-BY-4.0`) para los términos de uso abierto y `CITATION.cff` para los metadatos de citación del proyecto.
+Este repositorio usa una **licencia dual**, detallada en [`LICENSE-DOCS.md`](LICENSE-DOCS.md):
+
+* **Código fuente** (`src/`, `tests/`, `scripts/`, `deploy/`, `pyproject.toml`, `.github/workflows/`): licencia **MIT** (texto canónico en [`LICENSE`](LICENSE), `Copyright (c) 2026 Lázaro López Paz`).
+* **Documentación, datos y parámetros simbólicos**: licencia **CC BY 4.0**. En concreto: los parámetros simbólicos de `data/parametros_simbolicos.csv`, los datos de `data/fuentes_abiertas_verificadas.csv`, y la documentación de `docs/`, `README.md`, `NOTICE.md` y `CITATION.cff` (ver [`LICENSE-DOCS.md`](LICENSE-DOCS.md), que conserva íntegro el aviso CC BY 4.0 anterior).
+
+Los metadatos de citación están en `CITATION.cff`.
 
 ## Atribución y Autoría
 

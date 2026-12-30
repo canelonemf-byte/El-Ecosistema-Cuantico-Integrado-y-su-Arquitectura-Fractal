@@ -9,7 +9,9 @@ authors:
     given-names: "Lázaro"
     orcid: "https://orcid.org/0000-0001-8601-1963"
     affiliation: "Investigador independiente, El Prat de Llobregat, Barcelona, España"
-license: "CC-BY-4.0"
+license:
+  - MIT
+  - CC-BY-4.0
 keywords:
   - quantum-computing
   - metamaterials

@@ -7,7 +7,7 @@ name = "el-ecosistema-cuantico-fractal"
 version = "1.3.0"
 description = "Ecosistema Cuántico Integrado y su Arquitectura Fractal + AGs-Core v3/v3.6 y servicio FastAPI con observabilidad Prometheus."
 readme = "README.md"
-license = { text = "CC-BY-4.0" }
+license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.26",
