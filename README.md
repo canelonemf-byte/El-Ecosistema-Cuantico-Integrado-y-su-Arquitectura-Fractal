@@ -56,3 +56,8 @@ python3 -m src.bots.check_datasheet --material ULE/Zerodur --mirror-r 99.85 --dr
 ## Licencia y Citación
 
 Consulta `LICENSE` (`CC-BY-4.0`) para los términos de uso abierto y `CITATION.cff` para los metadatos de citación del proyecto.
+
+## Atribución y Autoría
+
+- **Atribución de ideas de terceros:** Las referencias al marco teórico del **Dr. Jack Sarfatti** (en `src/chem_bio_meta/ecsu_ks_fourier_probe.py` y `docs/documento_tecnico_integral_multiescala.pdf`) se acreditan explícitamente a su autor como hipótesis de trabajo (`[HIPÓTESIS]` / `E0`). Ver [NOTICE.md](NOTICE.md).
+- **Autoría:** Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de inteligencia artificial (investigador independiente). ORCID: [0000-0001-8601-1963](https://orcid.org/0000-0001-8601-1963).
